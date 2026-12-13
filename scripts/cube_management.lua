@@ -176,6 +176,9 @@ end
 
 function cube_management.update_player(player_index)
   local player = game.get_player(player_index)
+  -- In remote view without a character (e.g. from a Blueprint Sandboxes lab,
+  -- which puts the player in god mode) there is no running speed to set.
+  if not player.character then return end
   if player.controller_type == defines.controllers.character or
      player.controller_type == defines.controllers.remote then
     player.character_running_speed_modifier = -1.0 + 0.5^cube_management.player_data(player).total_weight
